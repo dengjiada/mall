@@ -27,3 +27,6 @@ application:
     key: sign
   session:
     key: _USER
+
+sms:
+  enabled: false
