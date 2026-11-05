@@ -37,7 +37,7 @@ public class CodeGenerator {
                             .pathInfo(Collections.singletonMap(OutputFile.xml,
                                     moduleResources + "/mybatis/mapper")); // 设置 Mapper XML文件路径
                 }).strategyConfig(builder -> {
-                    builder.addInclude("sms_crond") // 设置：根据表（category）生成代码
+                    builder.addInclude("product_count_stats") // 设置：根据表（category）生成代码
                             // Entity 类生成策略
                             .entityBuilder().enableLombok() // 启用 Lombok
                             .enableTableFieldAnnotation() // 启用字段注解
