@@ -17,7 +17,8 @@ public class SmsCrondTask {
     @Autowired
     private SmsNotifyService smsNotifyService;
 
-    @Scheduled(cron = "*/10 * * * * *")
+    //扫描任务表改成每天10点扫，不然太频繁了，日志会很大
+    @Scheduled(cron = "0 0 10 * * *")
     public void sendSms() {
         //扫描任务表 拿到status = 0
         SmsCrond smsCrond = smsCrondService.getByStatus(0);

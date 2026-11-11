@@ -9,5 +9,11 @@ spring:
     # 加密的数据库密码
     password: HWjruzI0G/pp5PQpX0fnf3WpXZIi5hZmmEpNM5ePNyElBp/0ls+LJ7vlazhAMD00gucV/inrC2UnK4GGQn+MvQ==
 
+# redis
+jedis:
+  host: 127.0.0.1
+  port: 6379
+  password: 1234
+
 # 加密key
 public-key: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAIHYXsX6nwsEQKA1mFqP74riDvy80y0mNlcxscAu7tV77EIffKegJstoul48DZOn1+j8W2jdY9nBBd93rxqh5MsCAwEAAQ==

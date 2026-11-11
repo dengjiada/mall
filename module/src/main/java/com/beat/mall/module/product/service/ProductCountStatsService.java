@@ -1,10 +1,14 @@
 package com.beat.mall.module.product.service;
 
+import com.alibaba.fastjson.JSON;
 import com.beat.mall.module.product.entity.ProductCountStats;
 import com.beat.mall.module.product.mapper.ProductCountStatsMapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import redis.clients.jedis.Jedis;
+import redis.clients.jedis.JedisPool;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -15,6 +19,9 @@ public class ProductCountStatsService {
 
     @Resource
     private ProductCountStatsMapper mapper;
+
+    @Autowired
+    private JedisPool jedisPool;
 
     public ProductCountStats getById(Long id) {
         ProductCountStats entity = mapper.getById(id);
@@ -61,6 +68,29 @@ public class ProductCountStatsService {
         String month = split[1];
         String day = split[2];
 
-        return mapper.getProductCountByYearAndMonthAndDay(year,month,day);
+        //构建key---格式如-- mall:product:count:2026:11:11
+        String key = "mall:product:count:" + year + ":" + month + ":" + day;
+        try (Jedis jedis = jedisPool.getResource()) {
+            String json = jedis.get(key);
+            //缓存命中
+            if (json != null) {
+                //反序列化
+                return JSON.parseObject(json, ProductCountStats.class);
+            }
+
+            //缓存未命中
+            ProductCountStats productCountStats = mapper.getProductCountByYearAndMonthAndDay(year, month, day);
+            if (productCountStats != null) {
+                //序列化
+                String jsonString = JSON.toJSONString(productCountStats);
+                //构建缓存
+                jedis.setex(key, 180, jsonString);
+            } else {
+                //防止缓存穿透:存入一个空标记
+                jedis.setex(key, 60, "");
+            }
+            return productCountStats;
+        }
+
     }
 }

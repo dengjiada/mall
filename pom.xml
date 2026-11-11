@@ -135,7 +135,7 @@
         <spring-boot-devtools.version>3.5.3</spring-boot-devtools.version>
         <mybatis-plus-generator.version>3.5.3</mybatis-plus-generator.version>
         <mybatis-plus-core.version>3.5.3</mybatis-plus-core.version>
-        <freemarker.version>2.3.30</freemarker.version>
+        <freemarker.version>2.3.33</freemarker.version>
         <aliyun-sdk-oss.version>3.17.4</aliyun-sdk-oss.version>
         <easyexcel.version>3.3.2</easyexcel.version>
         <hutool-all.version>5.8.22</hutool-all.version>
