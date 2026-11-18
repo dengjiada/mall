@@ -1,5 +1,6 @@
 package com.beat.mall.module.user.service;
 
+import com.beat.mall.annotations.DS;
 import com.beat.mall.module.user.entity.User;
 import com.beat.mall.module.user.mapper.UserMapper;
 import com.beat.mall.utils.BaseUtil;
@@ -28,10 +29,12 @@ public class BaseUserService {
         return user.getId();
     }
 
+    @DS("slave")
     public User getById(Long id) {
         return mapper.getById(id);
     }
 
+    @DS("slave")
     public List<User> getByIds(List<Long> idList) {
         StringBuilder userIds = new StringBuilder();
         for (Long id : idList) {
@@ -41,22 +44,27 @@ public class BaseUserService {
         return mapper.getByIds(userIds.toString());
     }
 
+    @DS("slave")
     public User getByPhone(String phone, String countryCode) {
         return mapper.getByPhone(phone, countryCode);
     }
 
+    @DS("slave")
     public User getByPhone(String phone) {
         return mapper.getByPhone(phone, "86");
     }
 
+    @DS("slave")
     public User extractByPhone(String phone, String countryCode) {
         return mapper.extractByPhone(phone, countryCode);
     }
 
+    @DS("slave")
     public User extractByEmail(String email) {
         return mapper.extractByEmail(email);
     }
 
+    @DS("slave")
     public User extractUserByWxOpenId(String wechatOpenId) {
         return mapper.extractUserByWxOpenId(wechatOpenId);
     }
@@ -242,19 +250,23 @@ public class BaseUserService {
         }
     }
 
+    @DS("slave")
     public User getByUsername(String username) {
         return mapper.getByUsername(username);
     }
 
+    @DS("slave")
     public List<User> getUsersForConsole(int page, int pageSize, String username, String phone) {
         int begin = (page - 1) * pageSize;
         return mapper.getUsersForConsole(begin, pageSize, "desc", username, phone);
     }
 
+    @DS("slave")
     public int getUsersTotalForConsole(String username, String phone) {
         return mapper.getUsersTotalForConsole(username, phone);
     }
 
+    @DS("slave")
     public String getUserIdsForSearch(String username) {
         if (BaseUtil.isEmpty(username)) {
             return "-1";

@@ -1,6 +1,7 @@
 package com.beat.mall.module.product.service;
 
 import com.alibaba.fastjson.JSON;
+import com.beat.mall.annotations.DS;
 import com.beat.mall.module.product.entity.ProductCountStats;
 import com.beat.mall.module.product.mapper.ProductCountStatsMapper;
 import jakarta.annotation.Resource;
@@ -23,6 +24,7 @@ public class ProductCountStatsService {
     @Autowired
     private JedisPool jedisPool;
 
+    @DS("slave")
     public ProductCountStats getById(Long id) {
         ProductCountStats entity = mapper.getById(id);
         if (entity == null) {
@@ -31,6 +33,7 @@ public class ProductCountStatsService {
         return entity;
     }
 
+    @DS("slave")
     public ProductCountStats extractById(Long id) {
         return mapper.extractById(id);
     }
@@ -55,11 +58,13 @@ public class ProductCountStatsService {
         return mapper.delete(id, time);
     }
 
+    @DS("slave")
     public List<ProductCountStats> getAll() {
         return mapper.getAll();
     }
 
     //获取当年 当月 当日 的前一天 的商品总数
+    @DS("slave")
     public ProductCountStats getProductCount() {
         //获取 当前年份 月份 日期 的前一天
         LocalDate yesterday = LocalDate.now().minusDays(1);
@@ -91,6 +96,5 @@ public class ProductCountStatsService {
             }
             return productCountStats;
         }
-
     }
 }

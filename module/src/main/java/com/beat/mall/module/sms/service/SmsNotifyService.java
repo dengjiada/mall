@@ -4,6 +4,7 @@ import com.aliyun.dypnsapi20170525.Client;
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeRequest;
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeResponse;
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeResponseBody;
+import com.beat.mall.annotations.DS;
 import com.beat.mall.module.sms.entity.SmsNotify;
 import com.beat.mall.module.sms.mapper.SmsNotifyMapper;
 import jakarta.annotation.Resource;
@@ -28,6 +29,7 @@ public class SmsNotifyService {
     private static final String SIGN_NAME = "恒创联众";
     private static final String TEMPLATE_CODE = "100001";
 
+    @DS("slave")
     public SmsNotify getById(Long id) {
         SmsNotify entity = mapper.getById(id);
         if (entity == null) {
@@ -36,6 +38,7 @@ public class SmsNotifyService {
         return entity;
     }
 
+    @DS("slave")
     public SmsNotify extractById(Long id) {
         return mapper.extractById(id);
     }
@@ -60,6 +63,7 @@ public class SmsNotifyService {
         return mapper.delete(id, time);
     }
 
+    @DS("slave")
     public List<SmsNotify> getAll() {
         return mapper.getAll();
     }

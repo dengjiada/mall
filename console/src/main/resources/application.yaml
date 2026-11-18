@@ -1,6 +1,6 @@
 spring:
   profiles:
-    include: pro, druid
+    include: pro
   application:
     name: console
   jackson:

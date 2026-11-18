@@ -1,5 +1,6 @@
 package com.beat.mall.module.sms.service;
 
+import com.beat.mall.annotations.DS;
 import com.beat.mall.module.sms.entity.SmsCrond;
 import com.beat.mall.module.sms.mapper.SmsCrondMapper;
 import jakarta.annotation.Resource;
@@ -17,6 +18,7 @@ public class SmsCrondService {
 
     private static final String TEMPLATE_CODE = "100001";
 
+    @DS("slave")
     public SmsCrond getById(Long id) {
         SmsCrond entity = mapper.getById(id);
         if (entity == null) {
@@ -25,6 +27,7 @@ public class SmsCrondService {
         return entity;
     }
 
+    @DS("slave")
     public SmsCrond extractById(Long id) {
         return mapper.extractById(id);
     }
@@ -54,10 +57,12 @@ public class SmsCrondService {
         return mapper.delete(id, time);
     }
 
+    @DS("slave")
     public List<SmsCrond> getAll() {
         return mapper.getAll();
     }
 
+    @DS("slave")
     public SmsCrond getByStatus(int status) {
         return mapper.getByStatus(status);
     }

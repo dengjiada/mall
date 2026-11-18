@@ -1,5 +1,6 @@
 package com.beat.mall.module.product.service;
 
+import com.beat.mall.annotations.DS;
 import com.beat.mall.module.product.entity.ProductTagRelation;
 import com.beat.mall.module.product.mapper.ProductTagRelationMapper;
 import jakarta.annotation.Resource;
@@ -15,6 +16,7 @@ public class ProductTagRelationService {
     @Resource
     private ProductTagRelationMapper mapper;
 
+    @DS("slave")
     public ProductTagRelation getById(Long id) {
         ProductTagRelation entity = mapper.getById(id);
         if (entity == null) {
@@ -23,6 +25,7 @@ public class ProductTagRelationService {
         return entity;
     }
 
+    @DS("slave")
     public ProductTagRelation extractById(Long id) {
         return mapper.extractById(id);
     }
@@ -47,6 +50,7 @@ public class ProductTagRelationService {
         return mapper.delete(id, time);
     }
 
+    @DS("slave")
     public List<ProductTagRelation> getAll() {
         return mapper.getAll();
     }
@@ -62,6 +66,7 @@ public class ProductTagRelationService {
     }
 
     //根据产品id查询关系（包括被删除的）
+    @DS("slave")
     public List<ProductTagRelation> extractByProductId(Long productId) {
         return mapper.extractByProductId(productId);
     }
@@ -72,11 +77,13 @@ public class ProductTagRelationService {
     }
 
     //根据产品id查找关系（未删除的）
+    @DS("slave")
     public List<ProductTagRelation> getByProductId(Long productId) {
         return mapper.getByProductId(productId);
     }
 
     //批量查询关系根据标签id
+    @DS("slave")
     public List<ProductTagRelation> getByTagIds(List<Long> tagIds) {
         return mapper.getByTagIds(tagIds);
     }

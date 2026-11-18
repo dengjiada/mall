@@ -1,6 +1,7 @@
 package com.beat.mall.module.product.service;
 
 import com.alibaba.fastjson.JSON;
+import com.beat.mall.annotations.DS;
 import com.beat.mall.module.product.entity.Product;
 import com.beat.mall.module.product.mapper.ProductMapper;
 import jakarta.annotation.Resource;
@@ -28,10 +29,12 @@ public class ProductService {
     @Autowired
     private JedisPool jedisPool;
 
+    @DS("slave")
     public Product getById(Long id) {
         return productMapper.getById(id);
     }
 
+    @DS("slave")
     public Product extractById(Long id) {
         return productMapper.extractById(id);
     }
@@ -54,17 +57,20 @@ public class ProductService {
         return delete;
     }
 
+    @DS("slave")
     public List<Product> getAll() {
         return productMapper.getAll();
     }
 
     //分页按条件查询产品
+    @DS("slave")
     public List<Product> pageForConsole(int page, int pageSize, String productName, List<Long> categoryIds, List<Long> productIds) {
         int offset = (page - 1) * pageSize;
         return productMapper.selectPageForConsole(offset, pageSize, productName, categoryIds, productIds);
     }
 
     //查询符合条件总数
+    @DS("slave")
     public Integer countForConsole(String productName, List<Long> categoryIds, List<Long> productIds) {
         return productMapper.selectCountForConsole(productName, categoryIds, productIds);
     }
@@ -75,6 +81,7 @@ public class ProductService {
         return result;
     }
 
+    @DS("slave")
     public List<Product> pageForApp(int page, int pageSize, String keyword) {
         //构建缓存
         String cacheKeyword = (keyword == null || keyword.isBlank()) ? "all" : keyword;
@@ -145,6 +152,7 @@ public class ProductService {
     }
 
     //根据产品id批量查询产品
+    @DS("slave")
     public List<Product> getByIds(List<Long> productIds) {
         return productMapper.getByIds(productIds);
     }
