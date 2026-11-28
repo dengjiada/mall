@@ -36,7 +36,7 @@ master:
   datasource:
     # 2. 使用 << 继承上述模板，并追加自己的专属配置
     <<: *druid-pool
-    url: 'jdbc:mysql://127.0.0.1:3306/mall?allowPublicKeyRetrieval=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&useAffectedRows=true'
+    url: 'jdbc:mysql://127.0.0.1:13306/mall?allowPublicKeyRetrieval=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&useAffectedRows=true'
     username: root
     password: HWjruzI0G/pp5PQpX0fnf3WpXZIi5hZmmEpNM5ePNyElBp/0ls+LJ7vlazhAMD00gucV/inrC2UnK4GGQn+MvQ==
 
