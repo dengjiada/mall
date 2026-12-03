@@ -1,6 +1,6 @@
 package com.beat.mall.module.misc.mapper;
 
-import com.beat.mall.module.misc.entity.File;
+import com.beat.mall.common.entity.misc.File;
 import org.apache.ibatis.annotations.*;
 import java.util.List;
 

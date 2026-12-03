@@ -3,10 +3,10 @@ package com.beat.mall.console.controller.utils;
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.util.ZipUtil;
 import com.alibaba.excel.EasyExcel;
-import com.beat.mall.module.misc.dto.ProductExcelDto;
-import com.beat.mall.module.product.entity.Product;
-import com.beat.mall.module.product.service.ProductService;
-import com.beat.mall.utils.BeanCopyUtil;
+import com.beat.mall.common.dto.misc.ProductExcelDto;
+import com.beat.mall.common.entity.product.Product;
+import com.beat.mall.common.utils.BeanCopyUtil;
+import com.beat.mall.console.feign.product.ProductClient;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,11 +34,11 @@ import java.util.stream.Collectors;
 public class ExcelController {
 
     @Autowired
-    private ProductService productService;
+    private ProductClient productClient;
 
     @GetMapping("/excel/export")
     public void exportProducts(HttpServletResponse response) throws IOException {
-        List<Product> productList = productService.getAll();
+        List<Product> productList = productClient.getAll();
         List<ProductExcelDto> dto = BeanCopyUtil.copyList(productList, ProductExcelDto.class);
         response.setContentType("application/vnd.ms-excel");
         response.setCharacterEncoding("utf-8");
@@ -80,14 +80,14 @@ public class ExcelController {
                     return product;
                 })
                 .collect(Collectors.toList());
-        productService.insertBatch(products);
+        productClient.insertBatch(products);
         ret = "success";
         return ret;
     }
 
     @GetMapping("/excel/zip/export")
     public void exportZip(HttpServletResponse response) throws Exception {
-        List<Product> all = productService.getAll();
+        List<Product> all = productClient.getAll();
         log.info("开始查询，商品{}", all.get(0));
         // 产品分成 10 组：id % 10
         Map<Long, List<Product>> groupMap = all.stream()
@@ -183,7 +183,7 @@ public class ExcelController {
                     for (int i = 0; i < products.size(); i += batchSize) {
                         int end = Math.min(i + batchSize, products.size());
                         List<Product> batch = products.subList(i, end);
-                        productService.insertBatch(batch);
+                        productClient.insertBatch(batch);
                     }
                 } catch (Exception e) {
                     log.error("导入文件 {} 失败: {}", excel.getName(), e.getMessage());

@@ -1,14 +1,10 @@
 package com.beat.mall.module.user.service;
 
 import com.beat.mall.annotations.DS;
-import com.beat.mall.module.user.entity.User;
+import com.beat.mall.common.entity.user.User;
+import com.beat.mall.common.utils.*;
 import com.beat.mall.module.user.mapper.UserMapper;
-import com.beat.mall.utils.BaseUtil;
-import com.beat.mall.utils.DataUtil;
-import com.beat.mall.utils.ImageUtil;
-import com.beat.mall.utils.SignUtil;
 import jakarta.annotation.Resource;
-import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigInteger;
 import java.util.List;
 
-import static com.beat.mall.module.user.service.UserDefine.GENDER_MALE;
+import static com.beat.mall.common.utils.UserDefine.GENDER_MALE;
 
 @Service
 @Slf4j

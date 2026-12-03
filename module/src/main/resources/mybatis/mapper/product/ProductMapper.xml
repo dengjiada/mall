@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.beat.mall.module.product.mapper.ProductMapper">
 
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.module.product.entity.Product">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.common.entity.product.Product">
         insert into product (
         <if test="product.categoryId != null">category_id,</if>
         <if test="product.images != null and product.images != ''">images,</if>
@@ -23,7 +23,7 @@
         )
     </insert>
 
-    <update id="update" parameterType="com.beat.mall.module.product.entity.Product">
+    <update id="update" parameterType="com.beat.mall.common.entity.product.Product">
         update product set id= #{product.id}
         <if test="product.categoryId != null">,category_id = #{product.categoryId}</if>
         <if test="product.images != null and product.images != ''">,images = #{product.images}</if>
@@ -58,7 +58,7 @@
         </where>
     </select>
 
-    <select id="selectPageForConsole" resultType="com.beat.mall.module.product.entity.Product">
+    <select id="selectPageForConsole" resultType="com.beat.mall.common.entity.product.Product">
         select * from product
         <where>
             is_deleted = 0
@@ -81,7 +81,7 @@
         order by id limit #{offset},#{pageSize}
     </select>
 
-    <select id="selectPageForApp" resultType="com.beat.mall.module.product.entity.Product">
+    <select id="selectPageForApp" resultType="com.beat.mall.common.entity.product.Product">
         select * from product where is_deleted = 0
         <if test="keyword != null and keyword != ''">
         and (name like concat('%',#{keyword},'%')
@@ -91,7 +91,7 @@
         order by id limit #{offset}, #{pageSize}
     </select>
 
-    <select id="getByIds" resultType="com.beat.mall.module.product.entity.Product" parameterType="java.util.List">
+    <select id="getByIds" resultType="com.beat.mall.common.entity.product.Product" parameterType="java.util.List">
         select * from product
         where is_deleted = 0
         and id in

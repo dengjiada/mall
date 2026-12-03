@@ -7,7 +7,7 @@
 
     <!-- 插入数据 -->
     <insert id="insert" useGeneratedKeys="true" keyProperty="id"
-            parameterType="com.beat.mall.module.product.entity.ProductTagRelation">
+            parameterType="com.beat.mall.common.entity.product.ProductTagRelation">
         INSERT INTO product_tag_relation
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -61,7 +61,7 @@
     </insert>
 
     <!-- 更新数据（根据主键） -->
-    <update id="update" parameterType="com.beat.mall.module.product.entity.ProductTagRelation">
+    <update id="update" parameterType="com.beat.mall.common.entity.product.ProductTagRelation">
         UPDATE product_tag_relation
         <set>
             <if test="productId != null">
@@ -104,7 +104,7 @@
         </foreach>
     </update>
 
-    <select id="getByTagIds" resultType="com.beat.mall.module.product.entity.ProductTagRelation" parameterType="java.util.List">
+    <select id="getByTagIds" resultType="com.beat.mall.common.entity.product.ProductTagRelation" parameterType="java.util.List">
         select * from product_tag_relation
         where is_deleted = 0
         <if test="tagIds != null and tagIds.size() > 0">

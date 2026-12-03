@@ -1,8 +1,8 @@
 package com.beat.mall.console.controller.utils;
 
-import com.beat.mall.module.misc.entity.File;
-import com.beat.mall.module.misc.service.FileService;
-import com.beat.mall.utils.FileType;
+import com.beat.mall.common.entity.misc.File;
+import com.beat.mall.common.utils.FileType;
+import com.beat.mall.console.feign.misc.FileClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +18,7 @@ public class OssController {
     private OssUtil ossUtil;
 
     @Autowired
-    private FileService fileService;
+    private FileClient fileClient;
 
     @PostMapping("/oss/upload/file")
     public String uploadFile(@RequestParam("file") MultipartFile file) {
@@ -28,7 +28,7 @@ public class OssController {
             File entity = new File();
             entity.setType(FileType.FILE.getType());
             entity.setUrl(url);
-            fileService.insert(entity);
+            fileClient.insert(entity);
         } catch (Exception e) {
             log.error("上传失败：" + e.getMessage());
         }
@@ -43,7 +43,7 @@ public class OssController {
             File entity = new File();
             entity.setType(FileType.VIDEO.getType());
             entity.setUrl(url);
-            fileService.insert(entity);
+            fileClient.insert(entity);
         } catch (Exception e) {
             log.error("上传失败：" + e.getMessage());
         }
@@ -58,7 +58,7 @@ public class OssController {
             File entity = new File();
             entity.setType(FileType.IMAGE.getType());
             entity.setUrl(url);
-            fileService.insert(entity);
+            fileClient.insert(entity);
         } catch (Exception e) {
             log.error("上传失败：" + e.getMessage());
         }

@@ -6,7 +6,7 @@
 <mapper namespace="com.beat.mall.module.product.mapper.TagMapper">
 
     <!-- 插入数据 -->
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.module.product.entity.Tag">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.common.entity.product.Tag">
         INSERT INTO tag
         <trim prefix="(" suffix=")" suffixOverrides=",">
                     <if test="id != null">
@@ -46,7 +46,7 @@
     </insert>
 
     <!-- 更新数据（根据主键） -->
-    <update id="update" parameterType="com.beat.mall.module.product.entity.Tag">
+    <update id="update" parameterType="com.beat.mall.common.entity.product.Tag">
         UPDATE tag
         <set>
                         <if test="name != null">
@@ -66,7 +66,7 @@
                 id = #{id}
     </update>
 
-    <select id="extractByNames" resultType="com.beat.mall.module.product.entity.Tag" parameterType="java.util.List">
+    <select id="extractByNames" resultType="com.beat.mall.common.entity.product.Tag" parameterType="java.util.List">
         select * from tag
         where name in
         <foreach collection="list" item="name" separator="," open="(" close=")">
@@ -74,7 +74,7 @@
         </foreach>
     </select>
 
-    <select id="getByIds" resultType="com.beat.mall.module.product.entity.Tag" parameterType="java.util.List">
+    <select id="getByIds" resultType="com.beat.mall.common.entity.product.Tag" parameterType="java.util.List">
         select * from tag
         where id in
         <foreach collection="list" item="id" separator="," open="(" close=")">

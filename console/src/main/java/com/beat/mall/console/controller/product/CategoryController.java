@@ -1,15 +1,15 @@
 package com.beat.mall.console.controller.product;
 
+import com.beat.mall.common.entity.product.Category;
+import com.beat.mall.common.entity.user.User;
+import com.beat.mall.common.utils.BaseUtil;
+import com.beat.mall.common.utils.Response;
 import com.beat.mall.console.annotations.VerifiedUser;
 import com.beat.mall.console.domain.product.CategoryInfo;
 import com.beat.mall.console.domain.product.CategoryListVo;
 import com.beat.mall.console.domain.product.CategoryVo;
-import com.beat.mall.module.product.entity.Category;
-import com.beat.mall.module.product.service.CategoryService;
-import com.beat.mall.module.product.service.ProductService;
-import com.beat.mall.module.user.entity.User;
-import com.beat.mall.utils.BaseUtil;
-import com.beat.mall.utils.Response;
+import com.beat.mall.console.feign.product.CategoryClient;
+import com.beat.mall.console.feign.product.ProductClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,10 +26,10 @@ import java.util.List;
 public class CategoryController {
 
     @Autowired
-    private CategoryService service;
+    private CategoryClient categoryClient;
 
     @Autowired
-    private ProductService productService;
+    private ProductClient productClient;
 
     /**
      * 详情接口
@@ -40,12 +40,12 @@ public class CategoryController {
             log.warn("User not logged in.");
             return new Response(1002);
         }
-        Category category = service.getById(categoryId);
+        Category category = categoryClient.getById(categoryId);
         List<Long> children = new ArrayList<>();
         Long parentId = category.getParentId();
         if (parentId == 0) {
             //说明是顶级类目，将类目id当作条件查询其子类目
-            List<Category> childrenList = service.getChildrenByParentId(category.getId());
+            List<Category> childrenList = categoryClient.getChildrenByParentId(category.getId());
             children = childrenList.stream()
                     .map(Category::getId)
                     .toList();
@@ -72,14 +72,14 @@ public class CategoryController {
             log.warn("User not logged in.");
             return new Response(1002);
         }
-        List<Category> categoryList = service.getAll();
+        List<Category> categoryList = categoryClient.getAll();
         List<CategoryInfo> categoryInfoList = new ArrayList<>();
         for (Category category : categoryList) {
             CategoryInfo categoryInfo = new CategoryInfo();
             Long parentId = category.getParentId();
             if (parentId == 0) {
                 //说明是顶级类目，将类目id当作条件查询其子类目
-                List<Category> children = service.getChildrenByParentId(category.getId());
+                List<Category> children = categoryClient.getChildrenByParentId(category.getId());
                 List<Long> childrenList = children.stream()
                         .map(Category::getId)
                         .toList();
@@ -116,7 +116,7 @@ public class CategoryController {
         category.setImage(image);
         category.setParentId(parentId);
         try {
-            service.insert(category);
+            categoryClient.insert(category);
             return new Response(1001);
         } catch (Exception e) {
             log.error("Create category fail.", e);
@@ -143,7 +143,7 @@ public class CategoryController {
         category.setName(name);
         category.setImage(image);
         try {
-            service.update(category);
+            categoryClient.update(category);
             return new Response(1001);
         } catch (Exception e) {
             log.error("Update category fail.", e);
@@ -161,18 +161,18 @@ public class CategoryController {
             return new Response(1002);
         }
         try {
-            Category category = service.getById(categoryId);
+            Category category = categoryClient.getById(categoryId);
             Long parentId = category.getParentId();
             if (parentId == 0) {
                 //说明是顶级类目，将类目id当作条件查询其子类目
-                List<Category> childrenList = service.getChildrenByParentId(category.getId());
+                List<Category> childrenList = categoryClient.getChildrenByParentId(category.getId());
                 if (!BaseUtil.isEmpty(childrenList)) {
                     //如果子类目不为空，提示不能删除
                     return new Response(3011);
                 }
             }
-            productService.deleteByCategoryId(categoryId);
-            service.delete(categoryId);
+            productClient.deleteByCategoryId(categoryId);
+            categoryClient.delete(categoryId);
             return new Response(1001);
         } catch (Exception e) {
             log.error("Delete category fail.", e);

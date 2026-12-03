@@ -1,7 +1,7 @@
 package com.beat.mall.module.product.service;
 
 import com.beat.mall.annotations.DS;
-import com.beat.mall.module.product.entity.ProductTagRelation;
+import com.beat.mall.common.entity.product.ProductTagRelation;
 import com.beat.mall.module.product.mapper.ProductTagRelationMapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

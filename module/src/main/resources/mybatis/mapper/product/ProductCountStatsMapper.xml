@@ -6,7 +6,7 @@
 <mapper namespace="com.beat.mall.module.product.mapper.ProductCountStatsMapper">
 
     <!-- 插入数据 -->
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.module.product.entity.ProductCountStats">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.common.entity.product.ProductCountStats">
         INSERT INTO product_count_stats
         <trim prefix="(" suffix=")" suffixOverrides=",">
                     <if test="id != null">
@@ -64,7 +64,7 @@
     </insert>
 
     <!-- 更新数据（根据主键） -->
-    <update id="update" parameterType="com.beat.mall.module.product.entity.ProductCountStats">
+    <update id="update" parameterType="com.beat.mall.common.entity.product.ProductCountStats">
         UPDATE product_count_stats
         <set>
                         <if test="year != null">

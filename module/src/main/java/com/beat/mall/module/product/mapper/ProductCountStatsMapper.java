@@ -1,6 +1,6 @@
 package com.beat.mall.module.product.mapper;
 
-import com.beat.mall.module.product.entity.ProductCountStats;
+import com.beat.mall.common.entity.product.ProductCountStats;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;

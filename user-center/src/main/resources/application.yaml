@@ -1,0 +1,5 @@
+spring:
+  profiles:
+    include: pro
+  application:
+    name: user-center

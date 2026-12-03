@@ -1,9 +1,8 @@
 package com.beat.mall.module.misc.service;
 
-import com.beat.mall.module.misc.entity.File;
+import com.beat.mall.common.entity.misc.File;
 import com.beat.mall.module.misc.mapper.FileMapper;
 import jakarta.annotation.Resource;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

@@ -6,7 +6,7 @@
 <mapper namespace="com.beat.mall.module.misc.mapper.FileMapper">
 
     <!-- 插入数据 -->
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.module.misc.entity.File">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.common.entity.misc.File">
         INSERT INTO file
         <trim prefix="(" suffix=")" suffixOverrides=",">
                     <if test="id != null">
@@ -52,7 +52,7 @@
     </insert>
 
     <!-- 更新数据（根据主键） -->
-    <update id="update" parameterType="com.beat.mall.module.misc.entity.File">
+    <update id="update" parameterType="com.beat.mall.common.entity.misc.File">
         UPDATE file
         <set>
                         <if test="type != null">

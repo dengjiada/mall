@@ -1,7 +1,7 @@
 package com.beat.mall.module.sms.service;
 
 import com.beat.mall.annotations.DS;
-import com.beat.mall.module.sms.entity.SmsCrond;
+import com.beat.mall.common.entity.sms.SmsCrond;
 import com.beat.mall.module.sms.mapper.SmsCrondMapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

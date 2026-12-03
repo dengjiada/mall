@@ -1,9 +1,9 @@
 package com.beat.mall.module.product.service;
 
-import com.beat.mall.module.product.entity.Category;
-import com.beat.mall.module.product.entity.Product;
-import com.beat.mall.module.product.entity.ProductTagRelation;
-import com.beat.mall.module.product.entity.Tag;
+import com.beat.mall.common.entity.product.Category;
+import com.beat.mall.common.entity.product.Product;
+import com.beat.mall.common.entity.product.ProductTagRelation;
+import com.beat.mall.common.entity.product.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

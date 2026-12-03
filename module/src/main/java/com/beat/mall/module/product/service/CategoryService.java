@@ -1,7 +1,7 @@
 package com.beat.mall.module.product.service;
 
 import com.beat.mall.annotations.DS;
-import com.beat.mall.module.product.entity.Category;
+import com.beat.mall.common.entity.product.Category;
 import com.beat.mall.module.product.mapper.CategoryMapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

@@ -1,7 +1,7 @@
 package com.beat.mall.console.controller.utils;
 
-import com.beat.mall.module.sms.service.SmsAsyncService;
-import com.beat.mall.module.sms.service.SmsNotifyService;
+import com.beat.mall.console.feign.sms.SmsAsyncClient;
+import com.beat.mall.console.feign.sms.SmsNotifyClient;
 import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,20 +12,20 @@ import org.springframework.web.bind.annotation.RestController;
 public class SmsNotifyController {
 
     @Resource
-    private SmsNotifyService service;
+    private SmsNotifyClient smsNotifyClient;
 
     @Autowired
-    private SmsAsyncService asyncService;
+    private SmsAsyncClient smsAsyncClient;
 
     @RequestMapping("/sms/send")
     public String sendSms(@RequestParam(value = "phone") String phone) {
-        boolean success = service.sendSms(phone);
+        boolean success = smsNotifyClient.sendSms(phone);
         return success ? "发送成功" : "发送失败";
     }
 
     @RequestMapping("/sms/send1")
     public String sendSms1(@RequestParam(value = "phone") String phone) {
-        asyncService.sendSms(phone);
+        smsAsyncClient.sendSms(phone);
         return "请求已受理，正在后台发送";
     }
 

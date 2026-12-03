@@ -1,12 +1,12 @@
 package com.beat.mall.console.controller.product;
 
+import com.beat.mall.common.entity.product.ProductCountStats;
+import com.beat.mall.common.entity.user.User;
+import com.beat.mall.common.utils.BaseUtil;
+import com.beat.mall.common.utils.Response;
 import com.beat.mall.console.annotations.VerifiedUser;
 import com.beat.mall.console.domain.product.ProductCountStatsVO;
-import com.beat.mall.module.product.entity.ProductCountStats;
-import com.beat.mall.module.product.service.ProductCountStatsService;
-import com.beat.mall.module.user.entity.User;
-import com.beat.mall.utils.BaseUtil;
-import com.beat.mall.utils.Response;
+import com.beat.mall.console.feign.product.ProductCountStatsClient;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductCountStatsController {
 
     @Resource
-    private ProductCountStatsService service;
+    private ProductCountStatsClient productCountStatsClient;
 
     @RequestMapping("/product/count")
     public Response getProductCount(@VerifiedUser User loginUser) {
@@ -26,7 +26,7 @@ public class ProductCountStatsController {
             return new Response(1002);
         }
 
-        ProductCountStats productCountStats = service.getProductCount();
+        ProductCountStats productCountStats = productCountStatsClient.getProductCount();
         if (productCountStats == null) {
             return new Response<>(3012);
         }

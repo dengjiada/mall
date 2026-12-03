@@ -1,21 +1,21 @@
 package com.beat.mall.console.controller.product;
 
+import com.beat.mall.common.entity.product.Product;
+import com.beat.mall.common.entity.product.ProductTagRelation;
+import com.beat.mall.common.entity.product.Tag;
+import com.beat.mall.common.entity.user.User;
+import com.beat.mall.common.utils.BaseUtil;
+import com.beat.mall.common.utils.Response;
+import com.beat.mall.common.utils.SpringUtil;
 import com.beat.mall.console.annotations.VerifiedUser;
 import com.beat.mall.console.domain.product.ProductInfo;
 import com.beat.mall.console.domain.product.ProductListVo;
 import com.beat.mall.console.domain.product.ProductVo;
+import com.beat.mall.console.feign.product.BaseProductClient;
+import com.beat.mall.console.feign.product.ProductClient;
+import com.beat.mall.console.feign.product.ProductTagRelationClient;
+import com.beat.mall.console.feign.product.TagClient;
 import com.beat.mall.console.request.ProductDto;
-import com.beat.mall.module.product.entity.Product;
-import com.beat.mall.module.product.entity.ProductTagRelation;
-import com.beat.mall.module.product.entity.Tag;
-import com.beat.mall.module.product.service.BaseProductService;
-import com.beat.mall.module.product.service.ProductService;
-import com.beat.mall.module.product.service.ProductTagRelationService;
-import com.beat.mall.module.product.service.TagService;
-import com.beat.mall.module.user.entity.User;
-import com.beat.mall.utils.BaseUtil;
-import com.beat.mall.utils.Response;
-import com.beat.mall.utils.SpringUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -31,16 +31,16 @@ import java.util.Map;
 public class ProductController {
 
     @Autowired
-    private ProductService productService;
+    private ProductClient productClient;
 
     @Autowired
-    private ProductTagRelationService productTagRelationService;
+    private ProductTagRelationClient productTagRelationClient;
 
     @Autowired
-    private TagService tagService;
+    private TagClient tagClient;
 
     @Autowired
-    private BaseProductService baseProductService;
+    private BaseProductClient baseProductClient;
 
     //产品分页模糊查询
     @RequestMapping("/product/list")
@@ -54,7 +54,7 @@ public class ProductController {
             return new Response(1002);
         }
         String pageSize = SpringUtil.getProperty("application.pagesize");
-        Map<String, List<Long>> resolveSearchIds = baseProductService.resolveSearchIds(categoryName, tagName);
+        Map<String, List<Long>> resolveSearchIds = baseProductClient.resolveSearchIds(categoryName, tagName);
         if (resolveSearchIds == null) {
             //说明找不到与之匹配的类目名和标签名，返回空
             ProductListVo productListVo = new ProductListVo().setList(new ArrayList<>())
@@ -68,11 +68,11 @@ public class ProductController {
         productName = productName != null ? productName.trim() : null;
 
         //查总数
-        Integer total = productService.countForConsole(productName, categoryIds, productIds);
+        Integer total = productClient.countForConsole(productName, categoryIds, productIds);
         //查列表
         List<Product> productList = new ArrayList<>();
         if (total > 0) {
-            productList = productService.pageForConsole(page, Integer.parseInt(pageSize), productName, categoryIds, productIds);
+            productList = productClient.pageForConsole(page, Integer.parseInt(pageSize), productName, categoryIds, productIds);
         }
 
         //组装vo
@@ -99,13 +99,13 @@ public class ProductController {
             log.warn("User not logged in.");
             return new Response(1002);
         }
-        Product product = productService.getById(productId);
+        Product product = productClient.getById(productId);
         if (BaseUtil.isEmpty(product)) {
             log.error("Can't find product id:{}", productId);
             return new Response(3002);
         }
         //根据产品id查找关系（未删除的）
-        List<ProductTagRelation> relationList = productTagRelationService.getByProductId(productId);
+        List<ProductTagRelation> relationList = productTagRelationClient.getByProductId(productId);
         if (BaseUtil.isEmpty(relationList)) {
             log.error("No tags found for this product id:{}", productId);
             return new Response(3010);
@@ -114,7 +114,7 @@ public class ProductController {
                 .map(ProductTagRelation::getTagId)
                 .toList();
         //批量查询tag
-        List<Tag> tagList = tagService.getByIds(tagIdsList);
+        List<Tag> tagList = tagClient.getByIds(tagIdsList);
         if (BaseUtil.isEmpty(tagList)) {
             log.error("No tags found for this product id:{}", productId);
             return new Response(3010);
@@ -156,7 +156,7 @@ public class ProductController {
         String summary = productDto.getSummary().trim();
         String tags = productDto.getTags();//"A$B$C$D"（注意，使⽤$拼接）
         try {
-            baseProductService.edit(null, categoryId, images, name, price, summary, tags);
+            baseProductClient.edit(null, categoryId, images, name, price, summary, tags);
             return new Response(1001);
         } catch (Exception e) {
             log.error("Create product fail.", e);
@@ -183,7 +183,7 @@ public class ProductController {
             return new Response(3051);
         }
         try {
-            baseProductService.edit(productId, categoryId, images, name, price, summary, tags);
+            baseProductClient.edit(productId, categoryId, images, name, price, summary, tags);
             return new Response(1001);
         } catch (Exception e) {
             log.error("Update product fail.", e);
@@ -199,7 +199,7 @@ public class ProductController {
             return new Response(1002);
         }
         try {
-            productService.delete(productId);
+            productClient.delete(productId);
             return new Response(1001);
         } catch (Exception e) {
             log.error("Delete product fail.", e);

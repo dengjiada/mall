@@ -1,12 +1,12 @@
 package com.beat.mall.console;
 
 import com.alibaba.fastjson.JSON;
+import com.beat.mall.common.entity.user.User;
+import com.beat.mall.common.utils.BaseUtil;
+import com.beat.mall.common.utils.SignUtil;
+import com.beat.mall.common.utils.SpringUtil;
 import com.beat.mall.console.annotations.VerifiedUser;
-import com.beat.mall.module.user.entity.User;
-import com.beat.mall.module.user.service.BaseUserService;
-import com.beat.mall.utils.BaseUtil;
-import com.beat.mall.utils.SignUtil;
-import com.beat.mall.utils.SpringUtil;
+import com.beat.mall.console.feign.user.UserClient;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
@@ -22,7 +22,7 @@ import org.springframework.web.method.support.ModelAndViewContainer;
 public class UserAuthorityResolver implements HandlerMethodArgumentResolver {
 
     @Autowired
-    private BaseUserService userService;
+    private UserClient userClient;
     private boolean isCheckAuthority;
 
     public UserAuthorityResolver(ApplicationArguments appArguments) {
@@ -64,7 +64,7 @@ public class UserAuthorityResolver implements HandlerMethodArgumentResolver {
                     Long userId = SignUtil.parseSign(sign);
                     log.info("userId: {}, sign: {}", userId, sign);
                     if (!BaseUtil.isEmpty(userId)) {
-                        return userService.getById(userId);
+                        return userClient.getById(userId);
                     }
                 }
                 return null;
@@ -83,6 +83,6 @@ public class UserAuthorityResolver implements HandlerMethodArgumentResolver {
                 return JSON.parseObject(sValue, User.class);
             }
         }
-        return userService.getById(Long.valueOf(1));
+        return userClient.getById(Long.valueOf(1));
     }
 }

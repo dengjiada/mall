@@ -5,19 +5,17 @@ import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeRequest;
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeResponse;
 import com.aliyun.dypnsapi20170525.models.SendSmsVerifyCodeResponseBody;
 import com.beat.mall.annotations.DS;
-import com.beat.mall.module.sms.entity.SmsNotify;
+import com.beat.mall.common.entity.sms.SmsNotify;
 import com.beat.mall.module.sms.mapper.SmsNotifyMapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Slf4j
 @Service
-@ConditionalOnProperty(name = "sms.enabled", havingValue = "true")
 public class SmsNotifyService {
 
     @Resource

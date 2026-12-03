@@ -6,7 +6,7 @@
 <mapper namespace="com.beat.mall.module.sms.mapper.SmsCrondMapper">
 
     <!-- 插入数据 -->
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.module.sms.entity.SmsCrond">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.common.entity.sms.SmsCrond">
         INSERT INTO sms_crond
         <trim prefix="(" suffix=")" suffixOverrides=",">
                     <if test="id != null">
@@ -58,7 +58,7 @@
     </insert>
 
     <!-- 更新数据（根据主键） -->
-    <update id="update" parameterType="com.beat.mall.module.sms.entity.SmsCrond">
+    <update id="update" parameterType="com.beat.mall.common.entity.sms.SmsCrond">
         UPDATE sms_crond
         <set>
                         <if test="phone != null">

@@ -2,9 +2,9 @@ package com.beat.mall.app.controller.product;
 
 import com.beat.mall.app.domain.product.CategoryInfo;
 import com.beat.mall.app.domain.product.CategoryListVo;
-import com.beat.mall.module.product.entity.Category;
-import com.beat.mall.module.product.service.CategoryService;
-import com.beat.mall.utils.Response;
+import com.beat.mall.app.feign.product.CategoryClient;
+import com.beat.mall.common.entity.product.Category;
+import com.beat.mall.common.utils.Response;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,21 +17,21 @@ import java.util.List;
 public class CategoryController {
 
     @Resource
-    private CategoryService service;
+    private CategoryClient categoryClient;
 
     /**
      * 列表接口
      */
     @RequestMapping("/list")
     public Response getAll() {
-        List<Category> categoryList = service.getAll();
+        List<Category> categoryList = categoryClient.getAll();
         List<CategoryInfo> categoryInfoList = new ArrayList<>();
         for (Category category : categoryList) {
             CategoryInfo categoryInfo = new CategoryInfo();
             Long parentId = category.getParentId();
             if (parentId == 0) {
                 //说明是顶级类目，将类目id当作条件查询其子类目
-                List<Category> children = service.getChildrenByParentId(category.getId());
+                List<Category> children = categoryClient.getChildrenByParentId(category.getId());
                 List<Long> childrenList = children.stream()
                         .map(Category::getId)
                         .toList();

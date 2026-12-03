@@ -1,6 +1,6 @@
 package com.beat.mall.module.product.mapper;
 
-import com.beat.mall.module.product.entity.ProductTagRelation;
+import com.beat.mall.common.entity.product.ProductTagRelation;
 import org.apache.ibatis.annotations.*;
 import java.util.List;
 

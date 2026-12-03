@@ -7,7 +7,7 @@
 
     <!-- 插入数据 -->
     <insert id="insert" useGeneratedKeys="true" keyProperty="id"
-            parameterType="com.beat.mall.module.product.entity.Category">
+            parameterType="com.beat.mall.common.entity.product.Category">
         INSERT INTO category
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -59,7 +59,7 @@
     </insert>
 
     <!-- 更新数据（根据主键） -->
-    <update id="update" parameterType="com.beat.mall.module.product.entity.Category">
+    <update id="update" parameterType="com.beat.mall.common.entity.product.Category">
         UPDATE category
         <set>
             <if test="parentId != null">
