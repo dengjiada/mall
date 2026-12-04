@@ -1,5 +1,5 @@
 spring:
   profiles:
-    include: dev
+    include: pro
   application:
     name: user-center
