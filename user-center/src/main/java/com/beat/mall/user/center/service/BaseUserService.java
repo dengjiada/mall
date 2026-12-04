@@ -30,6 +30,11 @@ public class BaseUserService {
         return mapper.getById(id);
     }
 
+    @DS("master")
+    public User getByIdFromMaster(Long id) {
+        return mapper.getById(id);
+    }
+
     @DS("slave")
     public List<User> getByIds(List<Long> idList) {
         StringBuilder userIds = new StringBuilder();

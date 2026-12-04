@@ -101,7 +101,10 @@ public class UserController {
             }
 
         }
-        user = baseUserService.getById(newUserId);
+        user = baseUserService.getByIdFromMaster(newUserId);
+        if (user == null) {
+            return new Response(4004);
+        }
 
         AppUserInfoVo userInfo = new AppUserInfoVo();
         userInfo.setGender(user.getGender());
