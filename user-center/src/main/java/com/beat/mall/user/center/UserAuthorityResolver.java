@@ -7,7 +7,7 @@ import com.beat.mall.common.utils.SignUtil;
 import com.beat.mall.common.utils.SpringUtil;
 import com.beat.mall.user.center.annotations.VerifiedUser;
 import com.beat.mall.user.center.enums.AuthType;
-import com.beat.mall.user.center.feign.UserClient;
+import com.beat.mall.user.center.service.BaseUserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
@@ -22,7 +22,7 @@ import org.springframework.web.method.support.ModelAndViewContainer;
 @Slf4j
 public class UserAuthorityResolver implements HandlerMethodArgumentResolver {
     @Autowired
-    private UserClient userClient;
+    private BaseUserService baseUserService;
     private boolean isCheckAuthority;
 
     public UserAuthorityResolver(ApplicationArguments appArguments) {
@@ -55,7 +55,7 @@ public class UserAuthorityResolver implements HandlerMethodArgumentResolver {
         HttpServletRequest servletRequest = request.getNativeRequest(HttpServletRequest.class);
 
         if (!isCheckAuthority) {
-            return userClient.getById(1L);
+            return baseUserService.getById(1L);
         }
 
         if (verifiedUser.value() == AuthType.APP) {
@@ -76,7 +76,7 @@ public class UserAuthorityResolver implements HandlerMethodArgumentResolver {
             return null;
         }
         Long userId = SignUtil.parseSign(sign);
-        return BaseUtil.isEmpty(userId) ? null : userClient.getById(userId);
+        return BaseUtil.isEmpty(userId) ? null : baseUserService.getById(userId);
     }
 
     private User resolveConsoleUser(HttpServletRequest request) {

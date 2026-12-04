@@ -1,9 +1,9 @@
-package com.beat.mall.module.user.service;
+package com.beat.mall.user.center.service;
 
-import com.beat.mall.annotations.DS;
 import com.beat.mall.common.entity.user.User;
 import com.beat.mall.common.utils.*;
-import com.beat.mall.module.user.mapper.UserMapper;
+import com.beat.mall.user.center.annotations.DS;
+import com.beat.mall.user.center.mapper.UserMapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

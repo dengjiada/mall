@@ -1,4 +1,4 @@
-package com.beat.mall.module.user.mapper;
+package com.beat.mall.user.center.mapper;
 
 import com.beat.mall.common.entity.user.User;
 import org.apache.ibatis.annotations.Mapper;

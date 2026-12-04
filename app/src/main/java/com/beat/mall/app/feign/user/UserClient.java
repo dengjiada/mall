@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.math.BigInteger;
 import java.util.List;
 
-@FeignClient(name = "module", contextId = "userClient", path = "/feign/user")
+@FeignClient(name = "user-center", contextId = "userClient", path = "/user")
 public interface UserClient {
     @RequestMapping("/info")
     User getById(@RequestParam("id") Long id);
