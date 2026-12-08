@@ -19,7 +19,7 @@ public class SmsCrondTask {
     private RabbitTemplate rabbitTemplate;
 
     //扫描任务表改成每天10点扫，不然太频繁了，日志会很大
-    @Scheduled(cron = "0 * * * * *")
+    @Scheduled(cron = "0 0 10 * * *")
     public void sendSms() {
         //扫描任务表 拿到status = 0
         SmsCrond smsCrond = smsCrondClient.getByStatus(0);
