@@ -1,7 +1,13 @@
 package com.beat.mall.module.sms.controller;
 
+import com.beat.mall.common.entity.product.Product;
 import com.beat.mall.common.entity.sms.SmsNotify;
 import com.beat.mall.module.sms.service.SmsNotifyService;
+import org.springframework.amqp.core.ExchangeTypes;
+import org.springframework.amqp.rabbit.annotation.Exchange;
+import org.springframework.amqp.rabbit.annotation.Queue;
+import org.springframework.amqp.rabbit.annotation.QueueBinding;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

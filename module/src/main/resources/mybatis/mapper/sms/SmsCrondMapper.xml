@@ -6,54 +6,55 @@
 <mapper namespace="com.beat.mall.module.sms.mapper.SmsCrondMapper">
 
     <!-- 插入数据 -->
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.beat.mall.common.entity.sms.SmsCrond">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id"
+            parameterType="com.beat.mall.common.entity.sms.SmsCrond">
         INSERT INTO sms_crond
         <trim prefix="(" suffix=")" suffixOverrides=",">
-                    <if test="id != null">
-                        id,
-                    </if>
-                    <if test="phone != null">
-                        phone,
-                    </if>
-                    <if test="content != null">
-                        content,
-                    </if>
-                    <if test="status != null">
-                        status,
-                    </if>
-                    <if test="createTime != null">
-                        create_time,
-                    </if>
-                    <if test="updateTime != null">
-                        update_time,
-                    </if>
-                    <if test="isDeleted != null">
-                        is_deleted
-                    </if>
+            <if test="id != null">
+                id,
+            </if>
+            <if test="phone != null">
+                phone,
+            </if>
+            <if test="content != null">
+                content,
+            </if>
+            <if test="status != null">
+                status,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+            <if test="isDeleted != null">
+                is_deleted
+            </if>
         </trim>
         VALUES
         <trim prefix="(" suffix=")" suffixOverrides=",">
-                    <if test="id != null">
-                        #{id},
-                    </if>
-                    <if test="phone != null">
-                        #{phone},
-                    </if>
-                    <if test="content != null">
-                        #{content},
-                    </if>
-                    <if test="status != null">
-                        #{status},
-                    </if>
-                    <if test="createTime != null">
-                        #{createTime},
-                    </if>
-                    <if test="updateTime != null">
-                        #{updateTime},
-                    </if>
-                    <if test="isDeleted != null">
-                        #{isDeleted}
-                    </if>
+            <if test="id != null">
+                #{id},
+            </if>
+            <if test="phone != null">
+                #{phone},
+            </if>
+            <if test="content != null">
+                #{content},
+            </if>
+            <if test="status != null">
+                #{status},
+            </if>
+            <if test="createTime != null">
+                #{createTime},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime},
+            </if>
+            <if test="isDeleted != null">
+                #{isDeleted}
+            </if>
         </trim>
     </insert>
 
@@ -61,27 +62,28 @@
     <update id="update" parameterType="com.beat.mall.common.entity.sms.SmsCrond">
         UPDATE sms_crond
         <set>
-                        <if test="phone != null">
-                            phone = #{phone},
-                        </if>
-                        <if test="content != null">
-                            content = #{content},
-                        </if>
-                        <if test="status != null">
-                            status = #{status},
-                        </if>
-                        <if test="createTime != null">
-                            create_time = #{createTime},
-                        </if>
-                        <if test="updateTime != null">
-                            update_time = #{updateTime},
-                        </if>
-                        <if test="isDeleted != null">
-                            is_deleted = #{isDeleted},
-                        </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+            <if test="isDeleted != null">
+                is_deleted = #{isDeleted},
+            </if>
         </set>
         WHERE
-                id = #{id}
+        id = #{id}
+        and status = 0
     </update>
 
 </mapper>
