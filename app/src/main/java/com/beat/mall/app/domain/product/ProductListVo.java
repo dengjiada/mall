@@ -10,4 +10,5 @@ import java.util.List;
 public class ProductListVo {
     private List<ProductInfo> list;
     private Boolean isEnd;
+    private String wp;
 }

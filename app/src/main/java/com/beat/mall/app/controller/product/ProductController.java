@@ -1,10 +1,12 @@
 package com.beat.mall.app.controller.product;
 
+import com.alibaba.fastjson.JSON;
 import com.beat.mall.app.annotations.VerifiedUser;
 import com.beat.mall.app.domain.ImageInfo;
 import com.beat.mall.app.domain.product.ProductInfo;
 import com.beat.mall.app.domain.product.ProductListVo;
 import com.beat.mall.app.domain.product.ProductVo;
+import com.beat.mall.app.domain.product.Wp;
 import com.beat.mall.app.feign.product.CategoryClient;
 import com.beat.mall.app.feign.product.ProductClient;
 import com.beat.mall.app.feign.product.ProductTagRelationClient;
@@ -27,10 +29,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -52,9 +52,24 @@ public class ProductController {
 
     @RequestMapping("/product/list")
     @ResponseBody
-    public Response productList(@RequestParam(name = "page") Integer page,
-                                @RequestParam(name = "keyword", required = false) String keyword) {
+    public Response productList(@RequestParam(name = "keyword", required = false) String keyword,
+                                @RequestParam(name = "wp", required = false) String wp) {
+        //拿到pageSize
         String pageSize = SpringUtil.getProperty("application.pagesize");
+        Integer page;
+        if (wp == null) {
+            //如果前端没有传wp，认为是第一页
+            page = 1;
+        } else {
+            //如果前端传了wp，解析它，从中拿到page和keyword
+            //Base64解码
+            byte[] decode = Base64.getDecoder().decode(wp.getBytes(StandardCharsets.UTF_8));
+            //反序列化
+            Wp wpObj = JSON.parseObject(decode, Wp.class);
+            //page要自增
+            page = wpObj.getPage() + 1;
+            keyword = wpObj.getKeyword();
+        }
         List<Product> productList = productClient.pageForApp(page, Integer.parseInt(pageSize), keyword);
         Boolean isEnd = productList.size() < Integer.parseInt(pageSize);
         List<ProductInfo> productInfoList = new ArrayList<ProductInfo>();
@@ -70,9 +85,20 @@ public class ProductController {
                     .setCategoryName(categoryMap.get(product.getCategoryId()))
                     .setProductId(product.getId()));
         });
+        //编码wp
+        Wp wp1 = new Wp()
+                .setPage(page)
+                .setKeyword(keyword);
+        //序列化
+        String wpJson = JSON.toJSONString(wp1);
+        //Base64编码
+        byte[] encode = Base64.getEncoder().encode(wpJson.getBytes(StandardCharsets.UTF_8));
+        String wpStr = new String(encode, StandardCharsets.UTF_8);
+
         ProductListVo productListVo = new ProductListVo();
         productListVo.setList(productInfoList);
         productListVo.setIsEnd(isEnd);
+        productListVo.setWp(wpStr);
         return new Response(1001, productListVo);
     }
 
