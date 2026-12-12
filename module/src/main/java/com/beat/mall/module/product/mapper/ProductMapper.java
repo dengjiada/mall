@@ -34,7 +34,7 @@ public interface ProductMapper {
     Integer selectCountForConsole(@Param("productName") String productName, @Param("categoryIds") List<Long> categoryIds,
                                   @Param("productIds") List<Long> productIds);
 
-    List<Product> selectPageForApp(@Param("offset") int begin, @Param("pageSize") int pageSize,
+    List<Product> selectPageForApp(@Param("lastId") Long begin, @Param("pageSize") int pageSize,
                                    @Param("keyword") String keyword, @Param("categoryIds") String categoryIds);
 
     @Update("update product set is_deleted=1, update_time=#{time} where category_id=#{categoryId}")

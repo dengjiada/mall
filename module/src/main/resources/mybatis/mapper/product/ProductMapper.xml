@@ -84,11 +84,14 @@
     <select id="selectPageForApp" resultType="com.beat.mall.common.entity.product.Product">
         select * from product where is_deleted = 0
         <if test="keyword != null and keyword != ''">
-        and (name like concat('%',#{keyword},'%')
+            and (name like concat('%',#{keyword},'%')
             or category_id in (${categoryIds})
             )
         </if>
-        order by id limit #{offset}, #{pageSize}
+        <if test="lastId != null">
+            and id &gt; #{lastId}
+        </if>
+        order by id limit #{pageSize}
     </select>
 
     <select id="getByIds" resultType="com.beat.mall.common.entity.product.Product" parameterType="java.util.List">

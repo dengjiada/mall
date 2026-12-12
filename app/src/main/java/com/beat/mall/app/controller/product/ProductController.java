@@ -57,6 +57,7 @@ public class ProductController {
         //拿到pageSize
         String pageSize = SpringUtil.getProperty("application.pagesize");
         Integer page;
+        Long lastId = null;
         if (wp == null) {
             //如果前端没有传wp，认为是第一页
             page = 1;
@@ -66,11 +67,12 @@ public class ProductController {
             byte[] decode = Base64.getDecoder().decode(wp.getBytes(StandardCharsets.UTF_8));
             //反序列化
             Wp wpObj = JSON.parseObject(decode, Wp.class);
+            lastId = wpObj.getLastId();
             //page要自增
             page = wpObj.getPage() + 1;
             keyword = wpObj.getKeyword();
         }
-        List<Product> productList = productClient.pageForApp(page, Integer.parseInt(pageSize), keyword);
+        List<Product> productList = productClient.pageForApp(lastId, page, Integer.parseInt(pageSize), keyword);
         Boolean isEnd = productList.size() < Integer.parseInt(pageSize);
         List<ProductInfo> productInfoList = new ArrayList<ProductInfo>();
         List<Category> categories = categoryClient.getAll();
@@ -85,8 +87,14 @@ public class ProductController {
                     .setCategoryName(categoryMap.get(product.getCategoryId()))
                     .setProductId(product.getId()));
         });
+
+        if (productInfoList != null && !productInfoList.isEmpty()) {
+            lastId = productInfoList.get(productInfoList.size() - 1).getProductId();
+        }
+
         //编码wp
         Wp wp1 = new Wp()
+                .setLastId(lastId)
                 .setPage(page)
                 .setKeyword(keyword);
         //序列化

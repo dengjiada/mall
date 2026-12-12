@@ -65,10 +65,11 @@ public class ProductController {
     }
 
     @RequestMapping("/page/app")
-    public List<Product> pageForApp(@RequestParam(name = "page") int page,
+    public List<Product> pageForApp(@RequestParam(name = "lastId", required = false) Long lastId,
+                                    @RequestParam(name = "page") int page,
                                     @RequestParam(name = "pageSize") int pageSize,
                                     @RequestParam(name = "keyword", required = false) String keyword) {
-        return productService.pageForApp(page, pageSize, keyword);
+        return productService.pageForApp(lastId, page, pageSize, keyword);
     }
 
     @PostMapping("/insert/batch")

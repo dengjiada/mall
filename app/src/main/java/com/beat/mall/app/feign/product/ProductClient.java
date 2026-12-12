@@ -42,7 +42,8 @@ public interface ProductClient {
     int deleteByCategoryId(@RequestParam("categoryId") Long categoryId);
 
     @RequestMapping("/page/app")
-    List<Product> pageForApp(@RequestParam(name = "page") int page,
+    List<Product> pageForApp(@RequestParam(name = "lastId", required = false) Long lastId,
+                             @RequestParam(name = "page") int page,
                              @RequestParam(name = "pageSize") int pageSize,
                              @RequestParam(name = "keyword", required = false) String keyword);
 

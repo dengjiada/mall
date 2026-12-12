@@ -81,7 +81,7 @@ public class ProductService {
     }
 
     @DS("slave")
-    public List<Product> pageForApp(int page, int pageSize, String keyword) {
+    public List<Product> pageForApp(Long lastId, int page, int pageSize, String keyword) {
         //构建缓存
         String cacheKeyword = (keyword == null || keyword.isBlank()) ? "all" : keyword;
         //key的命名例子---mall:list:1:10:all
@@ -98,17 +98,7 @@ public class ProductService {
                 return productList;
             }
 
-            //体验list
-//            List<String> list = jedis.lrange(key, 0, -1);
-//            if (!list.isEmpty()){
-//                for (String s : list) {
-//                    productList.add(JSON.parseObject(s,Product.class));
-//                }
-//                return productList;
-//            }
-
             //缓存未命中
-            int offset = (page - 1) * pageSize;
             String categoryIds = null;
             if (null != keyword && !keyword.isBlank()) {
                 List<Long> ids = categoryService.getIdsByKeyword(keyword);
@@ -121,21 +111,13 @@ public class ProductService {
                 }
             }
             try {
-                productList = productMapper.selectPageForApp(offset, pageSize, keyword, categoryIds);
+                productList = productMapper.selectPageForApp(lastId, pageSize, keyword, categoryIds);
                 //构建缓存
                 if (productList != null) {
                     String jsonString = JSON.toJSONString(productList);
                     //如果是空列表，过期时间设为60s，否则为300s
                     int expireTime = productList.isEmpty() ? 60 : 180;
                     jedis.setex(key, expireTime, jsonString);
-
-                    //体验list
-//                    jedis.del(key);
-//                    for (Product product : productList) {
-//                        String jsonString = JSON.toJSONString(product);
-//                        jedis.rpush(key,jsonString);
-//                    }
-//                    jedis.expire(key, 300);
                 }
                 return productList;
             } catch (Exception e) {
